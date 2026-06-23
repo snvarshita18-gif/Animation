@@ -1,0 +1,132 @@
+/* Global page styles */
+:root {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  background: linear-gradient(135deg, #f0f5ff, #d7e2ff);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 30px 20px;
+}
+
+/* Header styling and fade-in animation */
+.page-header {
+  max-width: 960px;
+  margin: 0 auto 40px;
+  text-align: center;
+  animation: fadeIn 1.2s ease forwards;
+  opacity: 0;
+}
+
+.page-header h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: #1f3c88;
+  margin-bottom: 12px;
+}
+
+.page-header p {
+  font-size: 1rem;
+  color: #4d5e80;
+}
+
+/* Card container layout */
+.card-grid {
+  display: grid;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Card styling and slide-up animation */
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 18px 40px rgba(31, 60, 136, 0.12);
+  animation: slideUp 0.9s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Staggered card animation timing */
+.card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.card:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.card:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.card h2 {
+  color: #1f3c88;
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+}
+
+.card p {
+  color: #55637d;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+/* Button styling and hover transition */
+.card-button {
+  display: inline-block;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4058ff, #6d8cff);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 14px 28px rgba(64, 88, 255, 0.22);
+}
+
+/* FadeIn animation keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* SlideUp animation keyframes */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Small devices spacing */
+@media (max-width: 520px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+}
